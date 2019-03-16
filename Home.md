@@ -1,141 +1,79 @@
-## Classes
 
-<dl>
-<dt><a href="#PackageManager">PackageManager</a></dt>
-<dd><p>A class to represent a unified package manager</p>
-</dd>
-<dt><a href="#PackageManagerUtils">PackageManagerUtils</a></dt>
-<dd><p>Utils around package managers</p>
-</dd>
-<dt><a href="#PathUtils">PathUtils</a></dt>
-<dd><p>Extra utils around the use of the path module</p>
-</dd>
-<dt><a href="#GitManager">GitManager</a></dt>
-<dd><p>A class to hold git operations</p>
-</dd>
-</dl>
+[4;1mjsdoc-to-markdown[0m
 
-## Constants
+  Generates markdown documentation from jsdoc-annotated source code. 
 
-<dl>
-<dt><a href="#request">request</a></dt>
-<dd><p>In TEST file</p>
-</dd>
-<dt><a href="#express">express</a></dt>
-<dd><p>It&#39;s a test.</p>
-</dd>
-</dl>
+[4;1mSynopsis[0m
 
-<a name="PackageManager"></a>
+  $ jsdoc2md <jsdoc-options> [<dmd-options>] 
+  $ jsdoc2md <jsdoc-options> [1m--jsdoc[0m         
+  $ jsdoc2md <jsdoc-options> [1m--json[0m          
+  $ jsdoc2md <jsdoc-options> [1m--namepaths[0m     
+  $ jsdoc2md [1m--help[0m                          
+  $ jsdoc2md [1m--config[0m                        
 
-## PackageManager
-A class to represent a unified package manager
+[4;1mGeneral options[0m
 
-**Kind**: global class  
-<a name="new_PackageManager_new"></a>
+  Main options affecting mode. If none of the following are supplied, the tool  
+  will generate markdown docs.                                                  
 
-### new PackageManager()
+  [1m-h[0m, [1m--help [0m   Print usage information                                                       
+  [1m--config[0m      Print all options supplied (from command line, `.jsdoc2md.json` or            
+                `package.json` under the `jsdoc2md` property) and exit. Useful for checking   
+                the tool is receiving the correct config.                                     
+  [1m--json[0m        Prints the data (jsdoc-parse output) supplied to the template (dmd).          
+  [1m--jsdoc[0m       Prints the raw jsdoc data.                                                    
+  [1m--version[0m                                                                                   
+  [1m--no-cache[0m    By default, repeat invocations against the same input with the same options   
+                returns from cache. This option disables that.                                
+  [1m--clear[0m       Clears the cache.                                                             
 
-| Param |
-| --- |
-| options.executableCommand | 
-| options.runCommand | 
+[4;1mjsdoc options[0m
 
-<a name="PackageManagerUtils"></a>
+  Options regarding the input source code, passed directly to jsdoc. 
 
-## PackageManagerUtils
-Utils around package managers
+  [1m-f[0m, [1m--files [4mfile[0m ...[0m   A list of jsdoc explain files (or glob expressions) to parse for              
+                         documentation. Either this or [1m--source[0m must be supplied.                      
+  [1m--source[0m [4mstring[0m        A string containing source code to parse for documentation. Either this or    
+                         [1m--files[0m must be supplied.                                                     
+  [1m-c[0m, [1m--configure [4mfile[0m[0m   Path to a jsdoc configuration file, passed directly to `jsdoc -c`.            
+  [1m--namepaths[0m            Print namepaths.                                                              
 
-**Kind**: global class  
-<a name="PackageManagerUtils.getPackageManager"></a>
+[4;1mdmd[0m
 
-### PackageManagerUtils.getPackageManager() ⇒ [<code>PackageManager</code>](#PackageManager)
-Returns the selected package manager to use
+  These options affect how the markdown output looks. 
 
-**Kind**: static method of [<code>PackageManagerUtils</code>](#PackageManagerUtils)  
-<a name="PathUtils"></a>
+  [1m-t[0m, [1m--template <file>[0m               A custom handlebars template file to insert documentation into. The default   
+                                      template is `{{>main}}`.                                                      
+  [1m--private[0m                           Include identifiers marked [1m@private[0m in the output                             
+  [1m-d[0m, [1m--heading-depth [4mnumber[0m[0m          Root markdown heading depth, defaults to 2 ([1m##[0m).                              
+  [1m--plugin[0m [4mmodule[0m ...                 Use an installed package containing helper and/or partial overrides.          
+  [1m--helper[0m [4mmodule[0m ...                 Handlebars helper modules to override or extend the default set.              
+  [1m--partial[0m [4mfile[0m ...                  Handlebars partial files to override or extend the default set.               
+  [1m-l[0m, [1m--example-lang [4mstring[0m[0m           Specifies the default language used in [1m@example[0m blocks (for syntax-           
+                                      highlighting purposes). In the default gfm mode, each [1m@example[0m is wrapped in  
+                                      a fenced-code block. Example usage: [1m--example-lang js[0m. Use the special value  
+                                      [1mnone[0m for no specific language. While using this option, you can override the  
+                                      supplied language for any [1m@example[0m by specifying the [1m@lang[0m subtag, e.g        
+                                      [1m@example @lang hbs[0m. Specifying [1m@example @lang off[0m will disable code blocks    
+                                      for that example.                                                             
+  [1m--name-format[0m                       Format identifier names as code                                               
+  [1m--no-gfm[0m                            By default, dmd generates github-flavoured markdown. Not all markdown parsers 
+                                      render gfm correctly. If your generated docs look incorrect on sites other    
+                                      than Github (e.g. npmjs.org) try enabling this option to disable Github-      
+                                      specific syntax.                                                              
+  [1m--separators[0m                        Put [1m<hr>[0m breaks between identifiers. Improves readability on bulky docs.      
+  [1m-m[0m, [1m--module-index-format [4mstring[0m[0m    When muliple modules are found in the input source code, an index is          
+                                      generated. It can be styled by one of the following options: [1mnone[0m, [1mgrouped[0m,   
+                                      [1mtable[0m or [1mdl[0m.                                                                  
+  [1m-g[0m, [1m--global-index-format [4mstring[0m[0m    When muliple global-scope identifiers are found in the input source code, an  
+                                      index is generated. It can be styled by one of the following options: [1mnone[0m,   
+                                      [1mgrouped[0m, [1mtable[0m or [1mdl[0m.                                                         
+  [1m-p[0m, [1m--param-list-format [4mstring[0m[0m      Two options to render [1m@param[0m lists: [1mlist[0m or [1mtable[0m (default). Table format     
+                                      works well in most cases but switch to [1mlist[0m if things begin to look crowded.  
+  [1m-r[0m, [1m--property-list-format [4mstring[0m[0m   Two options to render [1m@property[0m lists: [1mlist[0m or [1mtable[0m (default).               
+  [1m--member-index-format[0m [4mstring[0m        Two options to render member lists: [1mlist[0m or [1mgrouped[0m (default). The [1mlist[0m view  
+                                      is loosely-based on the nodejs docs.                                          
 
-## PathUtils
-Extra utils around the use of the path module
+  Project repository:   [4mhttps://github.com/jsdoc2md/jsdoc-to-markdown[0m 
 
-**Kind**: global class  
-<a name="PathUtils.doesPathExists"></a>
-
-### PathUtils.doesPathExists(path) ⇒ <code>boolean</code>
-Checks if a given path exists or not
-
-**Kind**: static method of [<code>PathUtils</code>](#PathUtils)  
-
-| Param |
-| --- |
-| path | 
-
-<a name="GitManager"></a>
-
-## GitManager
-A class to hold git operations
-
-**Kind**: global class  
-
-* [GitManager](#GitManager)
-    * [new GitManager()](#new_GitManager_new)
-    * _instance_
-        * [.gitRootDirectory](#GitManager+gitRootDirectory) : <code>string</code>
-    * _static_
-        * [.hasChanges()](#GitManager.hasChanges) ⇒ <code>Boolean</code>
-        * [.getInitialCommitHash()](#GitManager.getInitialCommitHash) ⇒ <code>string</code> \| <code>undefined</code>
-        * [.isInitialCommitExists()](#GitManager.isInitialCommitExists) ⇒ <code>Boolean</code>
-        * [.getGitRootDirectory()](#GitManager.getGitRootDirectory) ⇒ <code>string</code>
-
-<a name="new_GitManager_new"></a>
-
-### new GitManager()
-The constructor for the GitManager class.
-By default sets the gitRootDirectory field.
-
-<a name="GitManager+gitRootDirectory"></a>
-
-### gitManager.gitRootDirectory : <code>string</code>
-The git root directory path
-
-**Kind**: instance property of [<code>GitManager</code>](#GitManager)  
-<a name="GitManager.hasChanges"></a>
-
-### GitManager.hasChanges() ⇒ <code>Boolean</code>
-Checks if we have uncommited changes or not
-
-**Kind**: static method of [<code>GitManager</code>](#GitManager)  
-**Returns**: <code>Boolean</code> - if the local git has uncommited changes  
-<a name="GitManager.getInitialCommitHash"></a>
-
-### GitManager.getInitialCommitHash() ⇒ <code>string</code> \| <code>undefined</code>
-Gets the first commit hash on the current branch
-
-**Kind**: static method of [<code>GitManager</code>](#GitManager)  
-**Returns**: <code>string</code> \| <code>undefined</code> - The has of the first commit (of one exists)  
-<a name="GitManager.isInitialCommitExists"></a>
-
-### GitManager.isInitialCommitExists() ⇒ <code>Boolean</code>
-Checks if an initial commit exists in the current branch
-
-**Kind**: static method of [<code>GitManager</code>](#GitManager)  
-**Returns**: <code>Boolean</code> - True if exists. False - no commits were made on thie branch.  
-<a name="GitManager.getGitRootDirectory"></a>
-
-### GitManager.getGitRootDirectory() ⇒ <code>string</code>
-Gets the project's git root directory
-
-**Kind**: static method of [<code>GitManager</code>](#GitManager)  
-**Returns**: <code>string</code> - the git root directory  
-<a name="request"></a>
-
-## request
-In TEST file
-
-**Kind**: global constant  
-<a name="express"></a>
-
-## express
-It's a test.
-
-**Kind**: global constant  
